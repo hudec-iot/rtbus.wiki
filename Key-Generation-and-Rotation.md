@@ -152,6 +152,11 @@ that same private key: its helper writes the derived public key after loading
 the runtime image. `make jlink.download.runtime` directly flashes `runtime.hex`
 with its compiled default public key and does not read a private key.
 
+Reflashing `runtime.hex` replaces the key in the reserved partition with that
+image's default public key. If the application uses another key, install its
+matching `runtime-key.hex` through J-Link afterward, or use Arduino **Burn
+Bootloader** with the matching private key selected.
+
 ## Expected Behavior
 
 | Device state / action | Result |

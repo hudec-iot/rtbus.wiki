@@ -37,6 +37,12 @@ Expected boot flow:
 
 ## Runtime Configuration
 
+The board overlay defines the public-key partition and `RTBUS_KEY` memory
+region. `rtbus_sections.ld` maps `.rtbus_public_key` into that region;
+`rtbus_image_verify.c` reads the installed key from Flash for verification.
+Host tools under `system/key/` generate and inspect HEX files on the computer
+and are not part of the runtime firmware.
+
 Common RTBus runtime options are configured through Zephyr Kconfig and profile
 `.conf` files:
 

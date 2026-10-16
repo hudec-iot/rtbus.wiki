@@ -46,6 +46,12 @@ Main source areas:
 
 ## Signing Assets
 
+`RTBUS_KEY_PUBLIC_SIZE` is defined in
+`system/framework/include/runtime_macro.h`. The host packer, J-Link helper, and
+runtime share this definition. Runtime uses the framework include path and does
+not include host headers from `system/key/`. The public-key size is separate
+from the runtime/application ABI call contract.
+
 Arduino SDK archives include the P-256 reference private/public keys,
 `generate-keys.sh`, `generate-keys.bat`, `system/key/`, `system/crypto/` source
 and licenses, the shared framework headers, and `APPLICATION_SIGNING.md`. The Arduino
