@@ -27,12 +27,15 @@ Main source areas:
 - `variants/`: Arduino variant headers.
 - `libraries/`: Arduino libraries and examples.
 - `system/framework/abi/include/`: shared ABI version, slots, events, and data layouts.
-- `system/framework/include/`: application API declarations and wrappers.
+- `system/framework/include/`: application API declarations, wrappers, and shared
+  definitions, including `runtime_macro.h` for the public-key size.
 - `system/make/`: shared build configuration, board selection, Arduino,
   flash, CI, and native GCC rules.
 - `system/startup.S`: application entry and ABI call thunks.
 - `system/header.c`: host-side image packer; the SDK TCC compiles the packer
   and its bundled P-256/SHA-256 source in Docker or Arduino IDE.
+- `system/key/key_store.c`: host-side Intel HEX output and runtime HEX checks,
+  shared by the packer and J-Link helper; it is not compiled into runtime.
 - `system/ymodem_upload.c`: application upload tooling.
 - `tools/`: host-side container and packaging tools.
 - `tools/scripts/Makefile`: release package/index generation invoked by GitHub Actions.
@@ -44,7 +47,8 @@ Main source areas:
 ## Signing Assets
 
 Arduino SDK archives include the P-256 reference private/public keys,
-`system/crypto/` source and licenses, and `APPLICATION_SIGNING.md`. The Arduino
+`generate-keys.sh`, `generate-keys.bat`, `system/key/`, `system/crypto/` source
+and licenses, the shared framework headers, and `APPLICATION_SIGNING.md`. The Arduino
 recipe supplies the SDK key path directly; no separately installed signing
 tool is required. Development sketches under `libraries/RTDuo/development/`
 remain in the repository and are excluded from SDK packages.

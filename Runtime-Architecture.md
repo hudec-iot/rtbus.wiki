@@ -22,6 +22,10 @@ Important runtime pieces:
 - `services/rtbus_cli.c`: parses `@RTBUS:` serial CLI commands.
 - `services/rtbus_image.c`: stores, validates, and exposes RTBus application
   images.
+- `services/rtbus_image_verify.c`: verifies application signatures using PSA
+  Crypto and reads the trusted public key from `runtime_key_partition`.
+- `rtbus_sections.ld`: places the default public key in the `RTBUS_KEY` memory
+  region defined by the board overlay when P-256 verification is enabled.
 - `services/rtbus_ymodem.c`: receives application images over YMODEM.
 
 Expected boot flow:

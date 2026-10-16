@@ -1,5 +1,7 @@
 # Upload and Runtime Installation
 
+For new keys and public-key updates, see [Key Generation and Rotation](Key-Generation-and-Rotation).
+
 [Wiki home](Home) · [Project repository](https://github.com/hudec-iot/rtbus)
 
 ## Application Updates
@@ -14,8 +16,10 @@ Arduino IDE's **Tools > Burn Bootloader** uses the locally installed J-Link
 client to connect to `127.0.0.1:19020` over SWD at 1000 kHz. Select the RTDuo
 board; the programmer menu contains only **YMODEM Application Upgrade** for
 application updates. Burn Bootloader selects J-Link through the board settings.
-The operation checks and writes only
-`cores/<profile>/firmware/runtime.hex`, then resets and starts the board.
+The operation loads `cores/<profile>/firmware/runtime.hex`, then writes the
+public key derived from the selected application private key into the dedicated
+key partition before resetting and starting the board. It does not rebuild
+runtime. Select the same private key used to compile the application.
 The IDE menu still says Burn Bootloader, but installs the directly bootable runtime. The IDE erase phase only
 checks the files; it does not erase the entire chip. RAK4200 needs its firmware
 images supplied before this operation can be used. RAK11720 has no runtime
@@ -37,6 +41,10 @@ that SEGGER's J-Link Software and Documentation Pack must be installed.
 The Windows client connects to the remote server over IP. USB driver setup
 belongs to the server host that has the physical probe attached. Container
 use continues to use `/opt/segger/jlink/JLinkExe` from the builder image.
+
+The repository target `make jlink.download.runtime BOARD_PROFILE=rak4631`
+directly flashes `runtime.hex` with its compiled default public key. It does not
+read a private key or automatically write the application's `runtime-key.hex`.
 
 ## Runtime CLI
 

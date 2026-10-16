@@ -108,11 +108,16 @@ secondary image slot and scratch partition are no longer used.
 Flash offsets are relative to the MCU Flash base (`0x00000000` on RAK4631,
 `0x08000000` on the STM32 profiles):
 
-| Profile | Runtime offset / size | Application offset / size | Settings offset / size |
-|---|---|---|---|
-| RAK4631 | `0x00000 / 0xEC000` | `0xEC000 / 0xA000` | `0xF8000 / 0x8000` |
-| RAK3172P/T | `0x00000 / 0x31000` | `0x31000 / 0xA000` | `0x3B000 / 0x5000` |
-| RAK4200 | `0x00000 / 0x18000` | `0x18000 / 0x4000` | `0x1C000 / 0x4000` |
+| Profile | Runtime offset / size | Public-key offset / size | Application offset / size | Settings offset / size |
+|---|---|---|---|---|
+| RAK4631 | `0x00000 / 0xEB000` | `0xEB000 / 0x1000` | `0xEC000 / 0xA000` | `0xF8000 / 0x8000` |
+| RAK3172P/T | `0x00000 / 0x30800` | `0x30800 / 0x800` | `0x31000 / 0xA000` | `0x3B000 / 0x5000` |
+| RAK4200 | `0x00000 / 0x17800` | `0x17800 / 0x800` | `0x18000 / 0x4000` | `0x1C000 / 0x4000` |
+
+The public-key partition stores a raw 65-byte SEC1 P-256 public key. The normal
+Zephyr build links the default public key into this region, so `runtime.hex`
+contains both runtime code and its default key. Application YMODEM updates do
+not write this partition.
 
 RAK4631 leaves the former 8 KiB scratch region at `0xF6000` unallocated.
 Application and settings addresses are preserved. Application `.signed.bin`

@@ -15,6 +15,7 @@ Arduino IDE installation and the common build commands.
 | [Build and Board Profiles](Build-and-Board-Profiles) | Board selection, Arduino/native builds, containers, artifacts and Flash layouts |
 | [Runtime Architecture](Runtime-Architecture) | RTBus subsystem ownership, boot sequence and runtime configuration |
 | [Upload and Runtime Installation](Upload-and-Runtime-Installation) | Application updates, J-Link runtime installation, Windows setup and CLI |
+| [Key Generation and Rotation](Key-Generation-and-Rotation) | Generate P-256 keys, select application keys, and install matching runtime public keys |
 | [Packaging and Repository Layout](Packaging-and-Repository-Layout) | Release workflow, package index, SDK assets, source layout and provenance |
 
 ## Reference
