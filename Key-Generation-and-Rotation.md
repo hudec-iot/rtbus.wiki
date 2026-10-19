@@ -11,25 +11,26 @@ private key produce the same signature.
 
 ## Generate a Key Pair
 
-Run the scripts from the repository or installed SDK root, where `system/header.c`
-and the bundled cryptographic source are available. No OpenSSL is required.
+The following commands are run from the repository or installed SDK root.
+Scripts live in `system/secure/` and locate the SDK root from their own path
+before compiling `system/tcc/header.c`. No OpenSSL is required.
 
 ### Linux and macOS
 
 ```sh
-./generate-keys.sh
+./system/secure/generate-keys.sh
 ```
 
 The script uses `tcc` when available, otherwise `cc`. To select a compiler:
 
 ```sh
-TCC=/path/to/tcc ./generate-keys.sh
+TCC=/path/to/tcc ./system/secure/generate-keys.sh
 ```
 
-To store the keys in an application project instead of the SDK root:
+To store the keys in an application project instead of `system/secure/`:
 
 ```sh
-./generate-keys.sh /path/to/application/keys
+./system/secure/generate-keys.sh /path/to/application/keys
 ```
 
 ### Windows
@@ -37,7 +38,7 @@ To store the keys in an application project instead of the SDK root:
 Run from Command Prompt:
 
 ```bat
-generate-keys.bat
+system\secure\generate-keys.bat
 ```
 
 The script uses Windows PowerShell and searches for TCC in `PATH`, the installed
@@ -46,24 +47,32 @@ portable Arduino installation or another TCC location, set its executable path:
 
 ```bat
 set "TCC=C:\path\to\portable\packages\rtbus\tools\tcc\0.9.27\tcc.exe"
-generate-keys.bat "C:\path\to\application\keys"
+system\secure\generate-keys.bat "C:\path\to\application\keys"
 ```
 
 ### Generated Files
 
-| File | Format and use |
+| Default path | Format and use |
 | --- | --- |
-| `application-p256-private.key` | 64 hexadecimal digits representing the 32-byte private scalar; used to sign applications |
-| `application-p256-public.pub` | 65 binary SEC1 bytes (`04 || X || Y`); linked as the default public key when compiling runtime |
+| `system/secure/application-p256-private.key` | 64 hexadecimal digits representing the 32-byte private scalar; used to sign applications |
+| `system/secure/application-p256-public.pub` | 65 binary SEC1 bytes (`04 || X || Y`); linked as the default public key when compiling runtime |
 
-Without an output-directory argument, the files are written beside the scripts.
+Without an output-directory argument, the files are written beside the scripts
+in `system/secure/`. The default runtime public key is
+`system/secure/application-p256-public.pub`.
 Existing files are backed up in a new `.key-backup-*` directory before replacement.
+Backups are created inside the selected output directory and excluded from local
+Arduino staging and release archives. Explicit relative output directories are
+resolved against the caller's working directory.
 The scripts create files only; they do not build firmware or update the device.
 The `.pub` file is binary and should not be edited in a text editor.
 
+The public key retains its `.pub` filename. Moving keys into `system/secure/`
+does not change their contents or the public key already installed on a device.
+
 ## Select the Application Private Key
 
-SDK builds default to the reference private key in the SDK root. Every application
+SDK builds default to `system/secure/application-p256-private.key`. Every application
 build reads the selected private key and signs the header and payload.
 
 For repository builds, use a repository-relative path available in the container:

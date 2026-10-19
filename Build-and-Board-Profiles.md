@@ -108,6 +108,13 @@ secondary image slot and scratch partition are no longer used.
 
 ## Flash Layout
 
+Default signing assets live under `system/secure/`: application packing uses
+`application-p256-private.key`, and runtime compilation uses
+`application-p256-public.pub`. Override `RTBUS_SIGNING_KEY` or
+`RTBUS_IMAGE_PUBLIC_KEY_FILE` to select another pair. Key-generation commands
+and replacement procedures are documented in
+[Key Generation and Rotation](Key-Generation-and-Rotation).
+
 Flash offsets are relative to the MCU Flash base (`0x00000000` on RAK4631,
 `0x08000000` on the STM32 profiles):
 

@@ -40,8 +40,11 @@ Expected boot flow:
 The board overlay defines the public-key partition and `RTBUS_KEY` memory
 region. `rtbus_sections.ld` maps `.rtbus_public_key` into that region;
 `rtbus_image_verify.c` reads the installed key from Flash for verification.
-Host tools under `system/key/` generate and inspect HEX files on the computer
-and are not part of the runtime firmware.
+Host tools under `system/tcc/` use `key_store/` to generate and inspect HEX files
+on the computer; they are not part of the runtime firmware. Reference keys and
+generation scripts live separately under `system/secure/`. The default runtime
+build reads `system/secure/application-p256-public.pub`, while application
+packing defaults to the matching private key in that directory.
 
 Common RTBus runtime options are configured through Zephyr Kconfig and profile
 `.conf` files:
