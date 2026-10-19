@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Architecture and Design](Architecture-and-Design)
 - [Build and Board Profiles](Build-and-Board-Profiles)
+- [Zephyr Development with VS Code](Zephyr-Development-with-VS-Code)
 - [Runtime Architecture](Runtime-Architecture)
 - [Upload and Runtime Installation](Upload-and-Runtime-Installation)
 - [Key Generation and Rotation](Key-Generation-and-Rotation)

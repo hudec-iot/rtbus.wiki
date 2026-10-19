@@ -13,6 +13,7 @@ Arduino IDE installation and the common build commands.
 | --- | --- |
 | [Architecture and Design](Architecture-and-Design) | Why RTBus, runtime/application boundaries, Arduino Core on Zephyr and LLEXT comparisons |
 | [Build and Board Profiles](Build-and-Board-Profiles) | Board selection, Arduino/native builds, containers, artifacts and Flash layouts |
+| [Zephyr Development with VS Code](Zephyr-Development-with-VS-Code) | Workspace settings, extension recommendations, current commands and deferred environment setup |
 | [Runtime Architecture](Runtime-Architecture) | RTBus subsystem ownership, boot sequence and runtime configuration |
 | [Upload and Runtime Installation](Upload-and-Runtime-Installation) | Application updates, J-Link runtime installation, Windows setup and CLI |
 | [Key Generation and Rotation](Key-Generation-and-Rotation) | Generate P-256 keys, select application keys, and install matching runtime public keys |

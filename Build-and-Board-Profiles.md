@@ -2,6 +2,9 @@
 
 [Wiki home](Home) · [Project repository](https://github.com/hudec-iot/rtbus)
 
+For editor setup and extension recommendations, see
+[Zephyr Development with VS Code](Zephyr-Development-with-VS-Code).
+
 ## Board Profiles
 
 The build is selected with `BOARD_PROFILE=<profile>`. Current active profiles
