@@ -5,6 +5,7 @@
 - [Build and Board Profiles](Build-and-Board-Profiles)
 - [Zephyr Development with VS Code](Zephyr-Development-with-VS-Code)
 - [Runtime Architecture](Runtime-Architecture)
+- [RTT Logging and Remote Service](RTT-Logging-and-Remote-Service)
 - [Upload and Runtime Installation](Upload-and-Runtime-Installation)
 - [Key Generation and Rotation](Key-Generation-and-Rotation)
 - [Packaging and Repository Layout](Packaging-and-Repository-Layout)
