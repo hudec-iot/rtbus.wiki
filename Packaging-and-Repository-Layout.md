@@ -33,7 +33,7 @@ Main source areas:
   flash, CI, and native GCC rules.
 - `system/startup.S`: application entry and ABI call thunks.
 - `system/arduino/`: shared Arduino API implementations included by the
-  RAK4631 and RAK3172P/T core entry points. RAK4200 retains its existing adapters.
+  core entry points.
 - `system/secure/`: reference private/public keys and key-generation scripts.
 - `system/tcc/header.c`: host-side image packer; the SDK TCC compiles the packer
   and its bundled P-256/SHA-256 source in Docker or Arduino IDE.

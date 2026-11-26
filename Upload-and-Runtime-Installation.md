@@ -21,9 +21,7 @@ public key derived from the selected application private key into the dedicated
 key partition before resetting and starting the board. It does not rebuild
 runtime. Select the same private key used to compile the application.
 The IDE menu still says Burn Bootloader, but installs the directly bootable runtime. The IDE erase phase only
-checks the files; it does not erase the entire chip. RAK4200 needs its firmware
-images supplied before this operation can be used. RAK11720 has no runtime
-flashing tool configured; its former VS Code action has been removed.
+checks the files without erasing the entire chip.
 
 To override the remote server, add `tools.jlink.server=<address>:<port>` to
 `platform.local.txt` beside the installed `platform.txt`.

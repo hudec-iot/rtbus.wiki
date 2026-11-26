@@ -13,7 +13,9 @@ are defined by `system/make/boards.mk`:
 - `rak4631`
 - `rak3172p`
 - `rak3172t`
-- `rak4200`
+- `stm32wba65`
+- `stm32wba62`
+- `stm32l071`
 
 Each profile owns its board mapping in `cores/<profile>/profile.mk`, and its
 runtime Zephyr settings under `cores/<profile>/zephyr/`.
@@ -122,7 +124,6 @@ Flash offsets are relative to the MCU Flash base (`0x00000000` on RAK4631,
 |---|---|---|---|---|
 | RAK4631 | `0x00000 / 0xEB000` | `0xEB000 / 0x1000` | `0xEC000 / 0xA000` | `0xF8000 / 0x8000` |
 | RAK3172P/T | `0x00000 / 0x30800` | `0x30800 / 0x800` | `0x31000 / 0xA000` | `0x3B000 / 0x5000` |
-| RAK4200 | `0x00000 / 0x17800` | `0x17800 / 0x800` | `0x18000 / 0x4000` | `0x1C000 / 0x4000` |
 
 The public-key partition stores a raw 65-byte SEC1 P-256 public key. The normal
 Zephyr build links the default public key into this region, so `runtime.hex`
